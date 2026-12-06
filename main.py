@@ -211,96 +211,97 @@ def pic_clock(cv, x, y, w, h):
              (x + 72, y + h - 26), (x + w - 8, y + h - 44)], GREEN, 4)
 
 
-def pic_bitcoin(cv, x, y, w, h):
-    cx, cy = x + w // 2 - 12, y + h // 2 - 4
-    cv.fill_circle(cx, cy, 46, GOLD)
-    cv.circle(cx, cy, 46, INK, 3)
-    draw_text(cv, cx - 15, cy - 21, "B", 6, INK, thick=4)
-    # red falling arrow
-    ax = x + w - 26
-    cv.line(ax, y + 18, ax, y + h - 30, RED, 5)
-    cv.poly([(ax - 12, y + h - 44), (ax, y + h - 22), (ax + 12, y + h - 44)],
-            RED, 5)
+def pic_strike(cv, x, y, w, h):
+    # Gaza City building under an overnight strike: starburst above roof
+    bx, by = x + 18, y + 66
+    cv.rect(bx, by, 66, h - 84, INK)
+    for wy in range(by + 12, by + h - 96, 16):
+        cv.rect(bx + 10, wy, 12, 7, GOLD)
+        cv.rect(bx + 40, wy, 12, 7, GOLD)
+    # starburst over the roof
+    sx, sy = x + 110, y + 34
+    for dx, dy in [(-26, 0), (26, 0), (0, -26), (0, 26),
+                   (-18, -18), (18, -18), (-18, 18), (18, 18)]:
+        cv.line(sx, sy, sx + dx, sy + dy, RED, 4)
+    cv.fill_circle(sx, sy, 7, ORANGE)
 
 
-def pic_jet(cv, x, y, w, h):
-    cx, cy = x + w // 2, y + h // 2 + 6
-    # fuselage, nose right
-    cv.line(x + 6, cy, x + w - 34, cy, INK, 6)
-    cv.poly([(x + w - 34, cy - 8), (x + w - 8, cy), (x + w - 34, cy + 8)],
-            INK, 4)
-    # main delta wing sweeping back from mid-fuselage
-    cv.poly([(cx - 6, cy - 4), (cx + 18, cy - 52), (cx + 34, cy - 4)],
-            INK, 4)
-    # tail fin
-    cv.poly([(x + 22, cy - 2), (x + 12, cy - 30), (x + 34, cy - 2)], INK, 4)
-    # tailplane
-    cv.line(x + 14, cy + 2, x + 30, cy + 26, INK, 4)
-    draw_text(cv, x + w - 32, y + h - 56, "?", 5, RED, thick=3)
+def pic_drone_plant(cv, x, y, w, h):
+    # chemical plant: two smokestacks, flame on the hit stack, drone above
+    base = y + h - 24
+    cv.rect(x + 14, base - 56, 84, 56, NAVY2)
+    cv.rect(x + 22, base - 96, 14, 40, INK)
+    cv.rect(x + 52, base - 84, 14, 28, INK)
+    # flame on the left stack
+    fx, fy = x + 29, base - 96
+    cv.poly([(fx - 10, fy), (fx - 6, fy - 16), (fx, fy - 6),
+             (fx + 6, fy - 18), (fx + 10, fy)], ORANGE, 3)
+    # quadcopter drone above the plant
+    dx, dy = x + 108, y + 30
+    cv.rect(dx - 12, dy - 6, 24, 12, INK)
+    cv.line(dx - 20, dy - 12, dx - 4, dy - 12, INK, 3)
+    cv.line(dx + 4, dy - 12, dx + 20, dy - 12, INK, 3)
+    cv.line(dx - 20, dy + 12, dx - 4, dy + 12, INK, 3)
+    cv.line(dx + 4, dy + 12, dx + 20, dy + 12, INK, 3)
+    cv.line(dx, dy + 6, dx, dy + 22, RED, 3)
+    cv.dot(dx, dy + 26, RED, 3)
 
 
-def pic_tower(cv, x, y, w, h):
-    # Riyadh skyline: tall tower + shorter block
-    cv.rect(x + 34, y + 22, 34, h - 40, INK)
-    cv.rect(x + 76, y + 58, 30, h - 76, NAVY2)
-    cv.rect(x + 10, y + 84, 18, h - 102, GREY)
-    # windows
-    for wy in range(y + 34, y + h - 52, 14):
-        cv.rect(x + 44, wy, 14, 6, GOLD)
-    # warning triangle
-    tx, ty = x + w - 52, y + 8
-    cv.poly([(tx, ty + 34), (tx + 18, ty), (tx + 36, ty + 34), (tx, ty + 34)],
-            RED, 3)
-    cv.line(tx + 18, ty + 13, tx + 18, ty + 24, RED, 3)
-    cv.dot(tx + 18, ty + 29, RED, 3)
+def pic_marbles(cv, x, y, w, h):
+    # ballot box with marbles dropping into the slot
+    base = y + h - 24
+    cv.rect(x + 26, base - 62, 78, 62, GREEN)
+    cv.rect(x + 26, base - 62, 78, 10, INK)
+    cv.rect(x + 52, base - 72, 26, 10, INK)
+    # marbles above the box
+    cv.fill_circle(x + 46, y + 26, 12, RED)
+    cv.fill_circle(x + 78, y + 16, 12, GOLD)
+    cv.fill_circle(x + 106, y + 30, 12, NAVY2)
+    cv.fill_circle(x + 62, y + 48, 10, TEAL)
+    draw_text(cv, x + 35, base - 42, "49.9%", 2, WHITE, thick=2)
 
 
-def pic_casualties(cv, x, y, w, h):
-    # bar chart of the toll, with the headline number
-    bars = [(26, GREY), (52, NAVY2), (78, RED)]
-    bx = x + 12
-    for bh, col in bars:
-        cv.rect(bx, y + h - 30 - bh, 26, bh, col)
-        bx += 36
-    draw_text(cv, x + 8, y + 6, "600K+", 4, RED, thick=3)
+def pic_phone_ban(cv, x, y, w, h):
+    # phone with "U16" crossed out: under-16 accounts blocked
+    px, py = x + 40, y + 14
+    cv.rect_outline(px, py, 70, h - 34, INK, 3)
+    cv.rect(px + 8, py + 10, 54, 6, INK)
+    draw_text(cv, px + 12, py + 30, "U16", 5, NAVY2, thick=3)
+    cv.line(px - 6, py + h - 34, px + 76, py + 4, RED, 5)
 
 
-def pic_tunnel(cv, x, y, w, h):
-    import math
-    cx, base = x + w // 2, y + h - 30
-    # tunnel arch (upper half circle only)
-    pts = []
-    for k in range(25):
-        a = math.pi * (1 - k / 24)
-        pts.append((cx + int(round(48 * math.cos(a))),
-                    base - int(round(48 * math.sin(a)))))
-    cv.poly(pts, INK, 4)
-    cv.line(cx - 48, base, cx - 48, base + 22, INK, 4)
-    cv.line(cx + 48, base, cx + 48, base + 22, INK, 4)
-    cv.line(cx - 56, base + 22, cx + 56, base + 22, INK, 4)
-    # flame above the arch
-    fx, fy = cx, y + 18
-    cv.poly([(fx - 20, fy + 30), (fx - 14, fy + 6), (fx - 4, fy + 18),
-             (fx + 2, fy), (fx + 12, fy + 12), (fx + 20, fy + 30)], ORANGE, 4)
-    cv.poly([(fx - 9, fy + 30), (fx - 3, fy + 16), (fx + 3, fy + 22),
-             (fx + 9, fy + 30)], RED, 4)
+def pic_hourglass(cv, x, y, w, h):
+    # hourglass: the midnight deadline to form a government
+    cx, cy = x + w // 2, y + h // 2
+    top = [(cx - 34, cy - 52), (cx + 34, cy - 52), (cx, cy)]
+    bot = [(cx - 34, cy + 52), (cx + 34, cy + 52), (cx, cy)]
+    cv.poly(top, INK, 3, closed=True)
+    cv.poly(bot, INK, 3, closed=True)
+    # sand piling in the lower bulb
+    cv.poly([(cx - 16, cy + 52), (cx + 16, cy + 52), (cx, cy + 18)],
+            GOLD, 2)
+    cv.line(cx, cy - 46, cx, cy + 12, GOLD, 3)
+    # frame rails
+    cv.line(cx - 40, cy - 58, cx + 40, cy - 58, INK, 3)
+    cv.line(cx - 40, cy + 58, cx + 40, cy + 58, INK, 3)
 
 
-PICS = [pic_clock, pic_bitcoin, pic_jet, pic_tower, pic_casualties, pic_tunnel]
+PICS = [pic_clock, pic_strike, pic_drone_plant, pic_marbles, pic_phone_ban,
+        pic_hourglass]
 
 STORIES = [
     ("MARKETS - USA", "WALL STREET GOES 23/5",
      "US STOCKS TRADE 23 HOURS A DAY FROM 9PM ET TONIGHT.", TEAL),
-    ("MARKETS - CRYPTO", "BITCOIN BELOW $42,000",
-     "FIRST TIME IN ALMOST THREE YEARS. $3.8BN IN BETS WIPED OUT.", RED),
-    ("WAR - US-IRAN", "F-16: FRIENDLY FIRE PROBE",
-     "US INVESTIGATES IF ITS OWN JET DOWNED THE F-16 NEAR HORMUZ. PILOT SAFE.", INK),
-    ("MIDDLE EAST", "HOUTHIS THREATEN RIYADH",
-     "RIYADH TOWER AND ARAMCO HQ NAMED AS SAUDI COALITION STRIKES BACK.", ORANGE),
-    ("WAR - UKRAINE", "600,000+ RUSSIANS KILLED",
-     "MI6 CHIEF PUTS RUSSIAN DEAD PAST 600,000. 1.6M CASUALTIES IN ALL.", NAVY2),
-    ("DISASTER - CHINA", "TUNNEL FIRE KILLS 26",
-     "TRUCK FIRE TRAPS A BUS IN A FUJIAN EXPRESSWAY TUNNEL.", DARKGREY),
+    ("WAR - GAZA", "HAMAS MILITARY CHIEF KILLED",
+     "ISRAEL SAYS OVERNIGHT GAZA STRIKE KILLED NAFIZ SOBAIH. HAMAS CONFIRMS.", RED),
+    ("WAR - UKRAINE", "DRONES HIT REDKINO PLANT",
+     "UKRAINIAN DRONES STRIKE CHEMICAL PLANT IN TVER. FIRE, NO INJURIES.", ORANGE),
+    ("AFRICA - GAMBIA", "GAMBIA COUNTS MARBLES",
+     "BARROW LEADS WITH 49.9% AS TWO-THIRDS OF VOTES ARE COUNTED.", GREEN),
+    ("TECH - AUSTRALIA", "META CUTS 1.5M TEEN ACCOUNTS",
+     "YEAR-ONE TALLY OF AUSTRALIA'S UNDER-16 SOCIAL MEDIA BAN.", NAVY2),
+    ("POLITICS - ISRAEL", "EISENKOT'S MIDNIGHT DEADLINE",
+     "EX-GENERAL MUST TELL PRESIDENT HE HAS A GOVERNMENT OR ASK FOR MORE TIME.", INK),
 ]
 
 

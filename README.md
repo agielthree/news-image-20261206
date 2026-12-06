@@ -15,18 +15,16 @@ No network, no Pillow, no system fonts. It writes `entry.png` to
 
 1. **Wall Street goes 23/5** — US stocks begin trading 23 hours a day,
    five days a week, from 9pm ET on Sunday 6 December 2026.
-2. **Bitcoin below $42,000** — first time in almost three years, with
-   about $3.8 billion in leveraged crypto bets liquidated in 24 hours.
-3. **F-16 friendly-fire probe** — the US investigates whether its own
-   jet brought down an F-16 near the Strait of Hormuz; the pilot was
-   rescued safe.
-4. **Houthis threaten Riyadh** — Al Faisaliah Tower and Aramco's HQ
-   named as targets while the Saudi-led coalition strikes back.
-5. **600,000+ Russian troops killed** — MI6 chief Blaise Metreweli puts
-   Russian dead in Ukraine past 600,000, with 1.6 million casualties
-   in all.
-6. **Tunnel fire kills 26** — a truck fire traps a bus in the Jikeng
-   tunnel on the Shenyang-Haikou expressway in Fujian, China.
+2. **Hamas military chief killed** — Israel says an overnight strike in
+   Gaza City killed Nafiz Sobaih; Hamas confirms his death.
+3. **Drones hit Redkino plant** — Ukrainian drones strike a chemical
+   plant in Tver region, Russia; a fire breaks out, no injuries.
+4. **Gambia counts marbles** — President Adama Barrow leads with 49.9%
+   as two-thirds of the marble-ballot votes are counted.
+5. **Meta cuts 1.5M teen accounts** — year-one tally of Australia's
+   under-16 social media ban: 1,536,000 accounts blocked.
+6. **Eisenkot's midnight deadline** — the former general must tell
+   President Herzog he has a government or ask for 14 more days.
 
 ## Run
 
@@ -36,7 +34,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
 
 Deterministic: two runs with `PYTHONHASHSEED=0 python3 -P -s main.py`
 from different working directories write byte-identical `entry.png`
-(28,301 bytes, 1024x1024).
+(29,514 bytes, 1024x1024).
 
 ## License
 
